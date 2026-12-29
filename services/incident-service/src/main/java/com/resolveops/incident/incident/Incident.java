@@ -17,6 +17,9 @@ public class Incident {
     private String status;
     private Instant openedAt;
     private Instant resolvedAt;
+    @Column(columnDefinition = "text")
+    private String diagnosis;
+    private String suggestedFix;
 
     protected Incident() {}
 
@@ -27,6 +30,13 @@ public class Incident {
         this.status = "OPEN";
         this.openedAt = Instant.now();
     }
+
+    public void diagnose(String diagnosis, String suggestedFix) {
+        this.diagnosis = diagnosis;
+        this.suggestedFix = suggestedFix;
+    }
+
+    public void escalate() { this.status = "ESCALATED"; }
 
     public void resolve() {
         this.status = "RESOLVED";
@@ -40,4 +50,6 @@ public class Incident {
     public String getStatus() { return status; }
     public Instant getOpenedAt() { return openedAt; }
     public Instant getResolvedAt() { return resolvedAt; }
+    public String getDiagnosis() { return diagnosis; }
+    public String getSuggestedFix() { return suggestedFix; }
 }
