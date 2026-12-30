@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import Login, { authHeader } from "./Login.jsx";
 
 const SERVICES = [
   { id: "order-service", name: "Order service", icon: "🛒", text: "Takes orders and calls payment" },
@@ -65,7 +66,7 @@ export default function App() {
     setBusy(label);
     setMessage("");
     try {
-      const res = await fetch(url, { method });
+      const res = await fetch(url, { method, headers: authHeader() });
       const text = await res.text();
       const body = parse(text);
       if (!res.ok) {
@@ -167,11 +168,13 @@ export default function App() {
             <i />
             {online ? "Live monitoring" : "Disconnected"}
           </span>
+          <Login />
           <button className="toggle" role="switch" aria-checked={theme === "dark"}
             aria-label="Toggle dark mode"
             onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>
             <span>{theme === "dark" ? "🌙" : "☀️"}</span>
           </button>
+
         </div>
       </nav>
 

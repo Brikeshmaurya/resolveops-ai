@@ -10,6 +10,7 @@ export default defineConfig({
       "/api/incidents": to("http://localhost:8083", "/incidents"),
       "/api/faults": to("http://localhost:8082", "/faults"),
       "/api/agent": to("http://localhost:8000", ""),
+      "/api/auth": to("http://localhost:8083", "/auth"),
     },
   },
 });

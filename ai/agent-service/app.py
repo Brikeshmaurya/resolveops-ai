@@ -1,6 +1,7 @@
 import asyncio
 import json
 from contextlib import asynccontextmanager
+import os
 
 import httpx
 from fastapi import FastAPI, HTTPException
@@ -23,7 +24,7 @@ async def diagnose() -> dict:
             raise HTTPException(409, "No open incidents")
         result = await investigate()
         async with httpx.AsyncClient(timeout=10) as client:
-            saved = await client.post(f"{INCIDENTS}/diagnosis", json={
+            saved = await client.post(f"{INCIDENTS}/diagnosis",headers={"X-Agent-Key": os.getenv("AGENT_KEY")}, json={
                 "diagnosis": json.dumps(result),
                 "suggestedFix": result.get("suggested_fix", "escalate")})
             saved.raise_for_status()
